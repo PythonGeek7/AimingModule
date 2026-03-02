@@ -5,12 +5,16 @@ local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 -- // Vars
 local Heartbeat = RunService.Heartbeat
 local LocalPlayer = Players.LocalPlayer
 local CurrentCamera = Workspace.CurrentCamera
 local Mouse = LocalPlayer:GetMouse()
+
+-- // FOV toggle key
+local FOV_Toggle_Key = Enum.KeyCode.F
 
 -- // Optimisation Vars (ugly)
 local Drawingnew = Drawing.new
@@ -434,7 +438,14 @@ Heartbeat:Connect(function()
     Aiming.GetClosestPlayerToCursor()
 end)
 
+-- // Toggle FOV visibility with F key
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    
+    if input.KeyCode == FOV_Toggle_Key then
+        Aiming.ShowFOV = not Aiming.ShowFOV
+    end
+end)
+
 -- //
 return Aiming
-
--- // If you want the examples, look at the docs.
